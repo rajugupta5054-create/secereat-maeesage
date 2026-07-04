@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
             errorMsg.innerText = 'Error contacting backend';
             errorMsg.classList.add('show');
             revealBtn.disabled  = false;
-            revealBtn.innerText = 'Submit';
+            revealBtn.innerText = '💌 Send';
         });
 
         // ── STEP 1: Switch loved theme & fade input out ────────────
@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (loveText) loveText.innerHTML = fetchedData.love_line || '';
         if (nameText) nameText.innerHTML = fetchedData.name_line || '';
         revealBtn.disabled  = false;
-        revealBtn.innerText = 'Submit';
+        revealBtn.innerText = '💌 Send';
 
         // Firework burst of hearts + petal rain
         setTimeout(() => burstHearts(45), 100);
