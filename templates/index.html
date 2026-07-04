@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Pacifico&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Animated background shapes -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <main class="container">
+        <div class="glass-card" id="mainCard">
+
+            <!-- INPUT SECTION -->
+            <div id="inputSection">
+                <h1>Welcome ✨</h1>
+                <p>Please enter your name to continue</p>
+                <div class="input-wrapper">
+                    <input type="text" id="nameInput" placeholder="Your name..." autocomplete="off">
+                </div>
+                <button id="revealBtn">Submit</button>
+                <p class="error-msg" id="errorMsg">Please enter a name first!</p>
+            </div>
+
+            <!-- TEDDY SCENE SECTION -->
+            <div id="teddyScene" class="hidden">
+                <div class="teddy-stage">
+                    <!-- Teddy emoji walks in -->
+                    <div id="teddyWrap">
+                        <div id="teddy">🧸</div>
+                    </div>
+                    <!-- Rose comes toward the viewer after teddy arrives -->
+                    <div class="rose-toward-you hidden" id="roseTowardYou">🌹</div>
+                    <!-- Speech bubble -->
+                    <div class="speech-bubble hidden" id="speechBubble">
+                        This is for you... 💝
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULT SECTION -->
+            <div id="resultSection" class="hidden">
+                <div class="glow-line" id="loveText"></div>
+                <div class="glow-line name-line" id="nameText"></div>
+                <span class="love-subtitle">You are so special to me 🌹</span>
+                <button id="resetBtn" class="secondary-btn">Go Back</button>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
