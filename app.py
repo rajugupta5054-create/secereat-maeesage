@@ -24,5 +24,7 @@ def get_message():
     return jsonify({"love_line": love_line, "name_line": name_line})
 
 if __name__ == '__main__':
+    import os
+    port = int(os.environ.get('PORT', 5000))
     print("Starting your Romantic Python Server! 🚀")
-    app.run(debug=True, port=5000)
+    app.run(debug=False, host='0.0.0.0', port=port)
