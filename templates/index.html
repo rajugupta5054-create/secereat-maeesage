@@ -1,63 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome</title>
+    <title>A Secret Message For You 💌</title>
+    <meta name="description" content="A beautiful secret romantic message, just for you.">
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Pacifico&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Pacifico&family=Dancing+Script:wght@500;700&family=VT323&family=Playfair+Display:ital,wght@1,700&display=swap"
+        rel="stylesheet">
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
-    <!-- Animated background shapes -->
-    <div class="bg-shapes">
-        <div class="shape shape-1"></div>
-        <div class="shape shape-2"></div>
-        <div class="shape shape-3"></div>
+
+    <!-- Starfield Canvas -->
+    <canvas id="starCanvas"></canvas>
+
+    <!-- Rising floating hearts -->
+    <div id="floatingHeartsContainer"></div>
+
+    <!-- Animated blobs background -->
+    <div class="bg-blobs" id="bgBlobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
     </div>
-    
+
     <main class="container">
         <div class="glass-card" id="mainCard">
 
-            <!-- INPUT SECTION -->
+            <!-- ══ 1. INPUT SECTION ══ -->
             <div id="inputSection">
-                <h1>Welcome ✨</h1>
-                <p>Please enter your name to continue</p>
-                <div class="input-wrapper">
-                    <input type="text" id="nameInput" placeholder="Your name..." autocomplete="off">
+                <div class="input-top-deco">
+                    <span class="deco-star">✦</span>
+                    <span class="deco-star delay-1">✦</span>
+                    <span class="deco-star delay-2">✦</span>
                 </div>
-                <button id="revealBtn">💌 Send</button>
-                <p class="error-msg" id="errorMsg">Please enter a name first!</p>
+                <h1>A Secret Awaits<span class="cursor-blink">_</span></h1>
+                <p class="subtitle">Someone left a message just for you.<br>Enter your name to unlock it...</p>
+
+                <div class="input-wrapper">
+                    <input type="text" id="nameInput" placeholder="Your name..." autocomplete="off" spellcheck="false">
+                    <div class="input-glow-ring"></div>
+                </div>
+
+                <div class="btn-container">
+                    <button id="revealBtn">
+                        <span class="btn-icon">💌</span>
+                        <span class="btn-text">Reveal the Secret</span>
+                        <div class="btn-shimmer"></div>
+                    </button>
+                </div>
+                <p class="error-msg" id="errorMsg">✦ Please enter your name first ✦</p>
             </div>
 
-            <!-- TEDDY SCENE SECTION -->
+            <!-- ══ 2. TEDDY SCENE ══ -->
             <div id="teddyScene" class="hidden">
                 <div class="teddy-stage">
-                    <!-- Teddy emoji walks in -->
+                    <div class="stage-spotlight"></div>
                     <div id="teddyWrap">
                         <div id="teddy">🧸</div>
+                        <div class="teddy-shadow"></div>
                     </div>
-                    <!-- Rose comes toward the viewer after teddy arrives -->
                     <div class="rose-toward-you hidden" id="roseTowardYou">🌹</div>
-                    <!-- Speech bubble -->
                     <div class="speech-bubble hidden" id="speechBubble">
-                        This is for you... 💝
+                        <span class="bubble-text">This is for you...</span>
                     </div>
                 </div>
             </div>
 
-            <!-- RESULT SECTION -->
-            <div id="resultSection" class="hidden">
-                <div class="glow-line" id="loveText"></div>
-                <div class="glow-line name-line" id="nameText"></div>
-                <span class="love-subtitle">You are so special to me 🌹</span>
-                <button id="resetBtn" class="secondary-btn">Go Back</button>
+            <!-- ══ 3. ENVELOPE SCENE ══ -->
+            <div id="envelopeScene" class="hidden">
+                <div class="envelope-outer-wrap">
+
+                    <div class="wax-seal" id="waxSeal"></div>
+                    <div class="envelope-wrapper">
+                        <div class="envelope" id="envelope">
+                            <div class="envelope-back"></div>
+                            <div class="envelope-flap" id="envelopeFlap"></div>
+                            <div class="envelope-pocket"></div>
+                            <div class="letter" id="letter">
+                                <div class="letter-header"><span class="letter-rose">🌹</span></div>
+                                <div class="love-text" id="loveText"></div>
+                                <div class="name-text" id="nameText"></div>
+                                <div class="love-subtitle hidden" id="loveSubtitle">
+                                    <span>You are so special to me</span>
+                                    <span class="subtitle-hearts">🌹✨💖</span>
+                                </div>
+                                <div class="letter-footer hidden" id="letterFooter">— with all my heart</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button id="resetBtn" class="secondary-btn hidden">↩ Start Over</button>
             </div>
 
         </div>
     </main>
 
+    <!-- ══ GLITCH OVERLAY ══ -->
+    <div id="glitchScene" class="hidden">
+        <div class="scanlines"></div>
+        <div class="glitch-container">
+            <div class="glitch-text">
+                <p class="gl-line" data-text="SYSTEM OVERRIDE...">SYSTEM OVERRIDE...</p>
+                <p class="gl-line" data-text="UNAUTHORIZED ACCESS DETECTED">UNAUTHORIZED ACCESS DETECTED</p>
+                <p class="gl-line accent" data-text="INJECTING: /love/payload.exe">INJECTING: /love/payload.exe</p>
+                <p class="loading-bar-wrap">
+                    <span class="loading-bar-label">Loading</span>
+                    <span class="loading-bar"><span id="loadingBarFill"></span></span>
+                    <span class="loading-pct" id="loadingPct">0%</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
     <script src="/static/script.js"></script>
 </body>
+
 </html>
